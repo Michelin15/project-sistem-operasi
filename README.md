@@ -1,5 +1,5 @@
 git config user.name "Aqila Azka Dhiasyauqi"
-git config user.email "email-kampus-atau-github-anda@example.com"
+git config user.email "aqilaazka2007@gmail.com"
 
 git checkout -b feat/orchestrator
 
