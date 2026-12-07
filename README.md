@@ -2,10 +2,11 @@
 
 ## 1. Project Overview
 
-This project implements an automated, multi-tier web application deployment system for the Operating Systems Practicum (Milestone 2 & 3 – UK5). The deployment is orchestrated through a single Bash script, `deploy.sh`, which provisions system users, installs dependencies, configures database isolation and firewall rules, applies security hardening, deploys a Python backend as a `systemd` service, and configures Nginx as a reverse proxy.
+## 1. Project Overview
 
-The system is designed to support Ubuntu/Debian and Rocky/AlmaLinux/RHEL environments, with an emphasis on security, automation, error handling, and idempotency. Running the deployment script multiple times should produce the same final configuration without unnecessary changes or errors.
+This repository contains our team's end-to-end Linux infrastructure implementation for the Operating Systems Practicum (UK5 Team-Based Project, Milestones 2 and 3 through final handover). Rather than configuring servers by hand, everything is codified into idempotent Bash scripts (`deploy.sh` and numbered modules under `scripts/`) that can be executed repeatedly without leaving duplicate entries or configuration drift.
 
+Across the stack, services are separated by tier and privilege boundary: Nginx acts as the front-facing gateway forwarding traffic to a dedicated non-login `webapp` backend managed by a sandboxed `systemd` unit, while database access stays isolated away from public exposure. The setup also incorporates automated security hardening, configuration file integrity checks, log rotation, health verification, and resilience against forced process kills and fault injection, culminating in zero-touch replication on a clean virtual machine.
 ### Team Members
 
 | No. | Name | Role | Responsibilities / Files |
