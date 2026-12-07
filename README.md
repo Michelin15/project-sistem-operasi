@@ -2,8 +2,6 @@
 
 ## 1. Project Overview
 
-## 1. Project Overview
-
 This repository contains our team's end-to-end Linux infrastructure implementation for the Operating Systems Practicum (UK5 Team-Based Project, Milestones 2 and 3 through final handover). Rather than configuring servers by hand, everything is codified into idempotent Bash scripts (`deploy.sh` and numbered modules under `scripts/`) that can be executed repeatedly without leaving duplicate entries or configuration drift.
 
 Across the stack, services are separated by tier and privilege boundary: Nginx acts as the front-facing gateway forwarding traffic to a dedicated non-login `webapp` backend managed by a sandboxed `systemd` unit, while database access stays isolated away from public exposure. The setup also incorporates automated security hardening, configuration file integrity checks, log rotation, health verification, and resilience against forced process kills and fault injection, culminating in zero-touch replication on a clean virtual machine.
