@@ -1,30 +1,17 @@
-git checkout -b feat/orchestrator
+# Team Project – Sistem Operasi kELOMPOK 3
 
-# Pastikan .env dan file sensitif tidak pernah masuk staging
-grep -qxF ".env" .gitignore || printf '\n.env\n*.env\n*.gpg\n*.bak\n' >> .gitignore
+## 1. Project Overview
 
-git add .gitignore env.example deploy.sh scripts/02_install_deps.sh scripts/deploy_all.sh
-git status
-git commit -m "feat(orchestrator): add idempotent deployment orchestrator, OS dependency installer, and env template"
-git push -u origin feat/orchestrator
+This project implements an automated, multi-tier web application deployment system for the Operating Systems Practicum (Milestone 2 & 3 – UK5). The deployment is orchestrated through a single Bash script, `deploy.sh`, which provisions system users, installs dependencies, configures database isolation and firewall rules, applies security hardening, deploys a Python backend as a `systemd` service, and configures Nginx as a reverse proxy.
 
-git checkout main
-git pull origin main
+The system is designed to support Ubuntu/Debian and Rocky/AlmaLinux/RHEL environments, with an emphasis on security, automation, error handling, and idempotency. Running the deployment script multiple times should produce the same final configuration without unnecessary changes or errors.
 
-# Merge bertahap sesuai urutan dependensi (contoh penamaan branch anggota)
-git merge --no-ff origin/feat/orchestrator -m "merge: integrate feat/orchestrator into main"
-git merge --no-ff origin/feat/iam-users    -m "merge: integrate user provisioning module"
-git merge --no-ff origin/feat/security     -m "merge: integrate security hardening and FIM module"
-git merge --no-ff origin/feat/app-systemd  -m "merge: integrate backend app, nginx template, and systemd unit"
-git merge --no-ff origin/feat/qa-runbook   -m "merge: integrate health checks, backup, and runbook"
+### Team Members
 
-git ls-files --error-unmatch .env 2>/dev/null && echo "BAHAYA: .env ter-track!" || echo "AMAN: .env tidak ter-track"
-
-# Jika terlanjur ter-track di index (hapus dari repo tanpa menghapus file lokal):
-# git rm --cached .env && git commit -m "chore: remove tracked .env file"
-
-# 2. Pindai kemungkinan password/token/private key yang tertinggal di commit tree
-git grep -nEI "(DB_PASS|PASSWORD|SECRET|API_KEY|PRIVATE KEY)" -- ':!env.example' ':!*.md' || true
-
-# 3. Pastikan izin script executable sudah tercatat di Git (100755)
-git ls-files --stage deploy.sh scripts/*.sh tests/*.sh
+| No. | Name | Role | Responsibilities / Files |
+| :--- | :--- | :--- | :--- |
+| 1 | Azka | Integrator & Master Installer | `deploy.sh`, integration, Git branches and merges |
+| 2 | Aqlany | User & Dependency Provisioning | `scripts/01_setup_users.sh`, `scripts/02_install_deps.sh`, `env.example` |
+| 3 | Celin | Security & Network Hardening | `scripts/03_configure_sec.sh`, `configs/database.cnf`, firewall & integrity check |
+| 4 | Nysa | Systemd & Gateway Service | `systemd/webapp.service`, `configs/nginx.conf`, `app/` |
+| 5 | Alya | QA, Testing & Documentation | `tests/health_check.sh`, `RUNBOOK.md`, peer audit & chaos testing |
