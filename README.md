@@ -1,1 +1,2 @@
 # project-sistem-operasi
+Adklasdsdadfklnedwqpdjwpasklmcsa,dopwjqrmfnlaskdopwqjedfsa;,dpoeajideakld;lapd
