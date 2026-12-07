@@ -1,0 +1,11 @@
+git config user.name "Aqila Azka Dhiasyauqi"
+git config user.email "aqilaazka2007@gmail.com"
+
+git checkout -b feat/orchestrator
+
+grep -qxF ".env" .gitignore || printf '\n.env\n*.env\n*.gpg\n*.bak\n' >> .gitignore
+
+git add .gitignore env.example deploy.sh scripts/02_install_deps.sh scripts/deploy_all.sh
+git status
+git commit -m "feat(orchestrator): add idempotent deployment orchestrator, OS dependency installer, and env template"
+git push -u origin feat/orchestrator
