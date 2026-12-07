@@ -1,6 +1,3 @@
-git config user.name "Aqila Azka Dhiasyauqi"
-git config user.email "aqilaazka2007@gmail.com"
-
 git checkout -b feat/orchestrator
 
 # Pastikan .env dan file sensitif tidak pernah masuk staging
